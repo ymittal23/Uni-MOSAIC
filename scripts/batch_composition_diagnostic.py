@@ -104,7 +104,7 @@ def main():
     ap.add_argument('--threshold', type=float, default=0.9,
                     help='cosine similarity above which two profiles count as '
                          'physiographic near-duplicates')
-    ap.add_argument('--out', default='experiments/icvgip_results/batch_composition.json')
+    ap.add_argument('--out', default='experiments/results/batch_composition.json')
     args = ap.parse_args()
 
     device = 'cuda' if torch.cuda.is_available() else 'cpu'

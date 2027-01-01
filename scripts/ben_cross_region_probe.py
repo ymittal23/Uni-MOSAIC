@@ -179,7 +179,7 @@ def main():
                           'region.')
     ap_.add_argument('--device', default='cuda')
     ap_.add_argument('--cache-dir', default='experiments/ben_features')
-    ap_.add_argument('--out', default='experiments/icvgip_results/ben_cross_region.json')
+    ap_.add_argument('--out', default='experiments/results/ben_cross_region.json')
     args = ap_.parse_args()
 
     print("building tile inventory (train split)", flush=True)

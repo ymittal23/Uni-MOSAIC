@@ -59,7 +59,7 @@ def main():
     ap.add_argument('--num-workers', type=int, default=4)
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--output',
-                    default='experiments/icvgip_results/cloud_sweep_multidraw.json')
+                    default='experiments/results/cloud_sweep_multidraw.json')
     args = ap.parse_args()
 
     levels = [float(x) for x in args.levels.split(',')]

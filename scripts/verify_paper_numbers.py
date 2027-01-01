@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-R = Path('experiments/icvgip_results')
+R = Path('experiments/results')
 LEVELS = ('0.50', '0.75', '0.90', '1.00')
 K = '5'
 

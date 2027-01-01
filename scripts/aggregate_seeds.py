@@ -99,9 +99,9 @@ def summarize(per_seed, field):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--gate', default='experiments/icvgip_results/gate_response_seeds.json')
+    ap.add_argument('--gate', default='experiments/results/gate_response_seeds.json')
     ap.add_argument('--sweeps', nargs='+', default=[])
-    ap.add_argument('--out', default='experiments/icvgip_results/seed_aggregate.json')
+    ap.add_argument('--out', default='experiments/results/seed_aggregate.json')
     args = ap.parse_args()
 
     result = {}

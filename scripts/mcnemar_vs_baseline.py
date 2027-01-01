@@ -11,7 +11,7 @@ Usage:
     python scripts/mcnemar_vs_baseline.py \
         --checkpoint experiments/uni_gatesup/checkpoints/best.pt \
         --baseline experiments/uni_dropout_cont/checkpoints/best_bnfix.pt \
-        --output experiments/icvgip_results/mcnemar_vs_dropcont_gatesup_s0.json
+        --output experiments/results/mcnemar_vs_dropcont_gatesup_s0.json
 """
 
 import argparse

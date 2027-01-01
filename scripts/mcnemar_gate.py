@@ -88,7 +88,7 @@ def main():
     ap.add_argument('--num-workers', type=int, default=4)
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--output',
-                    default='experiments/icvgip_results/mcnemar_gate.json')
+                    default='experiments/results/mcnemar_gate.json')
     args = ap.parse_args()
 
     levels = [float(x) for x in args.levels.split(',')]

@@ -37,7 +37,7 @@ shuffle of the spring cloudy patches. We reproduce that shuffle and skip a
 superset of everything it touched, so no cloud field here was seen in training
 or in the composited sweep.
 
-Output: experiments/icvgip_results/native_cloud.json
+Output: experiments/results/native_cloud.json
 """
 
 import argparse
@@ -223,7 +223,7 @@ def main():
                     help='Kept low: this volume sustains only ~170 IOPS')
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--out',
-                    default='experiments/icvgip_results/native_cloud_v2.json')
+                    default='experiments/results/native_cloud_v2.json')
     args = ap.parse_args()
 
     checkpoints = {

@@ -131,7 +131,7 @@ def main():
     ap.add_argument('--n-batches', type=int, default=8)
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--out',
-                    default='experiments/icvgip_results/gate_influence.json')
+                    default='experiments/results/gate_influence.json')
     args = ap.parse_args()
 
     wrapper, _ = load_model_for_eval(args.checkpoint, device=args.device)

@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from scripts.ben_cross_region_probe import GROUPS, TILE_TO_GROUP, tile_of
 from src.data.bigearthnet_paired import BigEarthNetPairedDataset
 
-OUT = Path('experiments/icvgip_results/ben_region_splits.json')
+OUT = Path('experiments/results/ben_region_splits.json')
 
 
 def main():

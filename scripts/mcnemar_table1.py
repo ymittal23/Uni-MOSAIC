@@ -44,7 +44,7 @@ def main():
     ap.add_argument('--num-workers', type=int, default=4)
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--output',
-                    default='experiments/icvgip_results/mcnemar_table1.json')
+                    default='experiments/results/mcnemar_table1.json')
     args = ap.parse_args()
 
     loaders = {}

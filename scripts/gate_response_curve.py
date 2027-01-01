@@ -93,7 +93,7 @@ def main():
     ap.add_argument('--n-batches', type=int, default=6)
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--out',
-                    default='experiments/icvgip_results/gate_response.json')
+                    default='experiments/results/gate_response.json')
     args = ap.parse_args()
 
     labels = args.labels or [os.path.basename(os.path.dirname(

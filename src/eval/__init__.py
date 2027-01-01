@@ -1,5 +1,5 @@
 """
-Unified evaluation package for Uni-MOSAIC (ICVGIP 2026).
+Unified evaluation package for Uni-MOSAIC.
 
 Consolidates what was previously spread across src/evaluate*.py, scripts/ and
 paper_dsaa/, so every number in the paper comes out of one protocol.

@@ -21,6 +21,7 @@ Uni-MOSAIC/
 ├── configs/
 │   └── pretrain_uni.yaml               # Continual pretraining configuration
 ├── src/
+│   ├── pretrain.py                     # Base MOSAIC trainer & utilities
 │   ├── pretrain_uni.py                 # Uni-MOSAIC training (dropout, cloud-aug, calibrated gate)
 │   ├── utils.py
 │   ├── models/
@@ -94,9 +95,17 @@ python src/pretrain_uni.py --config configs/pretrain_uni.yaml
 python src/pretrain_uni.py --config configs/pretrain_uni.yaml --gamma 0          # Without PASA
 python src/pretrain_uni.py --config configs/pretrain_uni.yaml --indices base     # Without CM-GIAL
 python src/pretrain_uni.py --config configs/pretrain_uni.yaml --no-fusion        # Without fusion
-```
+# Cloud-augmented continuation (+10 epochs from dropout-only checkpoint)
+python src/pretrain_uni.py --config configs/pretrain_uni.yaml \
+  --warm-start <path/to/dropout_checkpoint.pt> \
+  --cloud-aug --frozen-teacher --cloud-weight 1.0 --anchor-weight 20.0
 
-Pass the cloud-bank and gate-supervision flags in `src/pretrain_uni.py` (`--help` lists all options) to run the 10-epoch **cloud-augmented** and **supervised-gate** continuations.
+# Supervised-gate (calibrated) continuation (+10 epochs with coverage supervision)
+python src/pretrain_uni.py --config configs/pretrain_uni.yaml \
+  --warm-start <path/to/dropout_checkpoint.pt> \
+  --cloud-aug --frozen-teacher --cloud-weight 1.0 --anchor-weight 20.0 \
+  --gate-supervision 20.0
+```
 
 ### 2. Core Evaluations
 

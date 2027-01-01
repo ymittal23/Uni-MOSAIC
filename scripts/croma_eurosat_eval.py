@@ -20,7 +20,7 @@ the checkpoint carries both modalities, so it raises on optical-only or SAR-only
 calls. We therefore call the modality encoders directly, which is what CROMA's
 own reference code does for unimodal features.
 
-Output: experiments/icvgip_results/croma_baseline.json
+Output: experiments/results/croma_baseline.json
 """
 
 import argparse
@@ -135,7 +135,7 @@ def main():
                     help="CROMA's pretraining resolution")
     ap.add_argument('--skip-linear', action='store_true')
     ap.add_argument('--out',
-                    default='experiments/icvgip_results/croma_baseline.json')
+                    default='experiments/results/croma_baseline.json')
     args = ap.parse_args()
 
     from torchgeo.models import CROMABase_Weights, croma_base

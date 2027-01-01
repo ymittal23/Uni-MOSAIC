@@ -65,7 +65,7 @@ def main():
     ap.add_argument('--split', default='train')
     ap.add_argument('--batch-size', type=int, default=128)
     ap.add_argument('--out',
-                    default='experiments/icvgip_results/batch_collisions.json')
+                    default='experiments/results/batch_collisions.json')
     args = ap.parse_args()
 
     meta_path = os.path.join(args.cache_dir, f'{args.split}_meta.json')

@@ -1,5 +1,5 @@
 """
-Fusion-policy baselines requested by the AAAI workshop reviewers.
+Fusion-policy baselines comparing learned calibrated gating against oracle coverage rules and hard mask-switching.
 
 All policies share one checkpoint, the same scenes and the same clouds, and
 differ only in how the optical weight w_O is chosen:

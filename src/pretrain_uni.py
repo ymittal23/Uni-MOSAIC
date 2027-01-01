@@ -2,8 +2,7 @@
 Uni-MOSAIC - continual pretraining launcher.
 
 Warm-starts from a converged MOSAIC checkpoint and continues training with the
-unified objectives, which is what makes the ICVGIP experiment matrix fit the
-available compute: 25 epochs per configuration instead of 200 from scratch.
+unified continual-pretraining objectives (10 epochs per arm instead of 200 from scratch).
 
 Objectives
 ----------

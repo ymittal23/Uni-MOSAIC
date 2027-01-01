@@ -59,18 +59,18 @@ def band(ax, x, ys, color, label, marker, linestyle='-'):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--gate-seeds',
-                    default='experiments/icvgip_results/gate_response_seeds.json')
+                    default='experiments/results/gate_response_seeds.json')
     ap.add_argument('--gate-supervised', nargs='+', default=[
-        'experiments/icvgip_results/gate_response_gatesup.json',
-        'experiments/icvgip_results/gate_response_gatesup_s1.json',
-        'experiments/icvgip_results/gate_response_gatesup_s2.json'])
+        'experiments/results/gate_response_gatesup.json',
+        'experiments/results/gate_response_gatesup_s1.json',
+        'experiments/results/gate_response_gatesup_s2.json'])
     ap.add_argument('--sweep',
-                    default='experiments/icvgip_results/cloud_sweep_multidraw.json')
+                    default='experiments/results/cloud_sweep_multidraw.json')
     ap.add_argument('--sweep-cloudaug',
-                    default='experiments/icvgip_results/cloud_sweep_multidraw_cloudaug.json',
+                    default='experiments/results/cloud_sweep_multidraw_cloudaug.json',
                     help='Multidraw sweep of the cloud-augmented checkpoint')
     ap.add_argument('--k', default='5', help='k for the accuracy panel')
-    ap.add_argument('--out', default='paper_icvgip/figures/gate_response.pdf')
+    ap.add_argument('--out', default='figures/gate_response.pdf')
     args = ap.parse_args()
 
     plt.rcParams.update({

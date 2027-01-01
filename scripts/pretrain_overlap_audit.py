@@ -12,7 +12,7 @@ from pyproj import Transformer
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from scripts.ben_cross_region_probe import TILE_TO_GROUP
 from src.data.eurosat_paired import EuroSATPairedDataset
-boxes = np.array([o[1] for o in json.load(open('experiments/icvgip_results/sen12mscr_roi_bounds.json'))])
+boxes = np.array([o[1] for o in json.load(open('experiments/results/sen12mscr_roi_bounds.json'))])
 def inside(lon, lat):
     lon, lat = np.asarray(lon)[:, None], np.asarray(lat)[:, None]
     return ((lon >= boxes[:, 0]) & (lon <= boxes[:, 2]) & (lat >= boxes[:, 1]) & (lat <= boxes[:, 3])).any(1)
@@ -59,6 +59,6 @@ for c, x, y in L:
     T.setdefault(c, Transformer.from_crs(c, 'EPSG:4326', always_xy=True)); a, b = T[c].transform(x, y); lon.append(a); lat.append(b)
 h = inside(lon, lat)
 res['eurosat_test'] = {'inside': int(h.sum()), 'n': len(h), 'lon_range': [min(lon), max(lon)], 'lat_range': [min(lat), max(lat)]}
-np.save('experiments/icvgip_results/eurosat_test_overlap.npy', h)
-json.dump(res, open('experiments/icvgip_results/pretrain_overlap.json', 'w'), indent=1)
+np.save('experiments/results/eurosat_test_overlap.npy', h)
+json.dump(res, open('experiments/results/pretrain_overlap.json', 'w'), indent=1)
 print(json.dumps(res, indent=1)); print('DONE')

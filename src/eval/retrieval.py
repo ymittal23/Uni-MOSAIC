@@ -138,7 +138,7 @@ def main():
     ap.add_argument('--batch-size', type=int, default=64)
     ap.add_argument('--num-workers', type=int, default=8)
     ap.add_argument('--device', default='cuda')
-    ap.add_argument('--output', default='experiments/icvgip_results/retrieval.json')
+    ap.add_argument('--output', default='experiments/results/retrieval.json')
     args = ap.parse_args()
 
     sizes = [int(x) for x in args.gallery_sizes.split(',')]

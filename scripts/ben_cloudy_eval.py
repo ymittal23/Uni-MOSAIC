@@ -53,7 +53,7 @@ def main():
     ap.add_argument('--checkpoints', nargs='+', required=True)
     ap.add_argument('--labels', nargs='+', required=True)
     ap.add_argument('--n-seeds', type=int, default=5)
-    ap.add_argument('--output', default='experiments/icvgip_results/ben_cloudy_accuracy.json')
+    ap.add_argument('--output', default='experiments/results/ben_cloudy_accuracy.json')
     a = ap.parse_args()
     dev = 'cuda'
     data = {}
