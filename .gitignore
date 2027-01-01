@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Data, caches, checkpoints, and outputs
+/data/
+/experiments/
+/checkpoints/
+/logs/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.bin
+*.tif
+*.tiff
+*.log
+
+# Paper drafts and temporary files
+paper*/
+*.aux
+*.bbl
+*.blg
+*.out
+*.pdf
+.DS_Store
+.vscode/

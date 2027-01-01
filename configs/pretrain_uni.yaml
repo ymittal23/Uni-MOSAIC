@@ -1,0 +1,81 @@
+# Uni-MOSAIC continual pretraining configuration
+#
+# Warm-starts from the 200-epoch all-season MS-12 MOSAIC checkpoint and trains
+# for 10 continual-pretraining epochs with gated cross-attention fusion,
+# modality dropout, PASA, and six-index CM-GIAL.
+#
+# Ablation overrides via CLI:
+#   Dropout-only (default): python src/pretrain_uni.py --config configs/pretrain_uni.yaml
+#   Without PASA:           --gamma 0
+#   Without CM-GIAL:        --indices base
+#   Without fusion:         --no-fusion
+
+model:
+  size: base
+  img_size: 224
+  proj_dim: 512
+  use_checkpoint: true
+  pretrained_optical: false
+  warm_start: experiments/pretrain_allseasons_ms12/checkpoints/best.pt
+
+  # Gated cross-attention fusion
+  fusion_heads: 8
+  fusion_mlp_ratio: 4.0
+  fusion_dropout: 0.0
+
+  # Modality dropout: 30% SAR masked, 30% optical masked, 40% both kept
+  p_drop_sar: 0.3
+  p_drop_optical: 0.3
+
+loss:
+  temperature: 0.07
+  contrastive_weight: 1.0
+
+  # PASA (gamma=0 recovers standard InfoNCE)
+  gamma: 0.05
+  target_temperature: 0.1
+
+  # CM-GIAL: 'gial' = NDVI/NDWI/EVI/NDBI/NDSI/NBR; 'base' = NDVI/NDWI/EVI
+  indices: gial
+  gial_weight: 0.1
+  index_weights:
+    ndvi: 1.0
+    ndwi: 0.5
+    evi: 0.5
+    ndbi: 0.5
+    ndsi: 0.5
+    nbr: 0.5
+
+  # Missing-modality invariance loss
+  use_fusion: true
+  fusion_weight: 1.0
+
+optimizer:
+  lr: 0.00002
+  new_module_lr: 0.0001
+  weight_decay: 0.05
+  beta1: 0.9
+  beta2: 0.999
+
+scheduler:
+  min_lr: 0.0000001
+
+data:
+  root_dir: data/sen12ms_cr
+  cache_dir: data/sen12ms_cache
+  block_size: 512
+  batch_size: 128
+  img_size: 224
+  num_workers: 5
+  optical_channels: 12
+  season: all
+
+training:
+  epochs: 10
+  accumulation_steps: 4
+  save_every: 5
+  eval_every: 1
+
+experiment:
+  name: uni_mosaic
+  description: "Uni-MOSAIC continual pretraining: gated fusion with modality dropout, PASA, and CM-GIAL"
